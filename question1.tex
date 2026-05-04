@@ -1,0 +1,118 @@
+\section*{Question 1}
+Consider the ODE
+$$
+y'' + yy' + \frac{1}{9}y^3 = 0
+$$
+
+Recall the definition of the infinitesimal operator 
+$$
+X = \xi\pderiv{x} + \eta\pderiv{y}.
+$$
+
+Since the ODE under consideration is a second-order ODE, we need to prolong the generator:
+$$
+X^{[2]} = \xi \pderiv{x} + \eta \pderiv{y} + \zeta_1 \pderiv{y'} + \zeta_2 \pderiv{y''},
+$$
+where
+\begin{align*}
+    \zeta_1 &= \eta_x + (\eta_y - \xi_x)y' - \xi_yy'^2\\
+    \zeta_2 &= \eta_{xx} + (2\eta_{xy} - \xi_{xx})y' + (\eta_{yy} - 2\xi_{xy})y'^2 - \xi_{yy}y'^3 + (\eta_y - 2\xi_x - 3\xi_yy')y''.
+\end{align*}
+
+We want to find $\xi$ and $\eta$ for which the ODE will be invariant under the transformation.
+That means we want to satisify the criterion of invariance
+$$
+X^{[2]}\left( y'' + yy' + \frac{1}{9}y^3 \right) = 0
+$$
+whenever $y'' = - yy' - \frac{1}{9}y^3$.
+
+Applying the prolonged generator to the ODE, we get
+\begin{equation}\label{eq:prolong}
+\zeta_2 + \eta\left(y' + \frac{1}{3}y^2\right) + \zeta_1y = 0
+\end{equation}
+whenever $y'' = - yy' - \frac{1}{9}y^3$.
+We expand equation \ref{eq:prolong}:
+\begin{multline}\label{eq:expand}
+\eta_{xx} 
++ (2\eta_{xy} - \xi_{xx})y' 
++ (\eta_{yy} - 2\xi_{xy})y'^2 
+- \xi_{yy}y'^3 
++ (\eta_y - 2\xi_x - 3\xi_yy')y'' \\
++ \eta\left(y' + \frac{1}{3}y^2\right) 
++ \left( \eta_x + (\eta_y - \xi_x)y' - \xi_yy'^2\right)y 
+= 0
+\end{multline}
+
+We assume that $y'' = - yy' - \frac{1}{9}y^3$ to satisfy the invariance criterion and expand
+the term in equation \ref{eq:expand} where it is substituted in:
+\begin{align*}
+(\eta_y - 2\xi_x - 3\xi_yy')y'' &= (\eta_y - 2\xi_x - 3\xi_yy')(- yy' - \frac{1}{9}y^3)\\
+&= 
+-\eta_y yy' 
++ 2\xi_x yy' 
++ 3\xi_y yy'^2 
+- \frac{1}{9}\eta_y y^3 
++ \frac{2}{9}\xi_x y^3 
++ \frac{1}{3}\xi_y y^3y'\\
+&= \left( 2\xi_x y - \eta_y y + \frac{1}{3}\xi_y y^3\right)y' 
++ 3\xi_y yy'^2 
+- \frac{1}{9}\eta_y y^3.
+\end{align*}
+
+This means that (\ref{eq:expand}) becomes
+\begin{multline}\label{eq:expsub}
+\eta_{xx} 
++ (2\eta_{xy} - \xi_{xx})y' 
++ (\eta_{yy} - 2\xi_{xy})y'^2 
+- \xi_{yy}y'^3 \\
++ \left( 2\xi_x y - \eta_y y + \frac{1}{3}\xi_y y^3\right)y'
++ 3\xi_y yy'^2 
+- \frac{1}{9}\eta_y y^3 \\
++ \eta\left(y' + \frac{1}{3}y^2\right) + \left( \eta_x 
++ (\eta_y - \xi_x)y' - \xi_yy'^2\right)y 
+= 0.
+\end{multline}
+And collecting the like terms in $y'$ we get
+\begin{multline}\label{eq:explike}
+\eta_{xx} 
+- \frac{1}{9}\eta_y y^3
++ \frac{1}{3}\eta y^2
++ \eta_x y \\
++ \left(
+    2\eta_{xy} 
+    - \xi_{xx} 
+    + 2\xi_x y 
+    - \eta_y y 
+    + \frac{1}{3}\xi_y y^3 
+    + \eta
+    + \eta_y y - \xi_x y
+\right)y' \\
++ \left(
+    \eta_{yy} 
+    - 2\xi_{xy}
+    + 3\xi_y y
+    - \xi_y y
+\right)y'^2
+- \xi_{yy}y'^3
+= 0.
+\end{multline}
+
+We see that (\ref{eq:explike}) is cubic in $y'$ and the coefficients are independent of the derivatives of $y'$, so we have the following system of equations:
+\begin{align}
+\eta_{xx} 
+- \frac{1}{9}\eta_y y^3
++ \frac{1}{3}\eta y^2
++ \eta_x y &= 0\\
+2\eta_{xy} 
+    - \xi_{xx} 
+    + 2\xi_x y 
+    - \eta_y y 
+    + \frac{1}{3}\xi_y y^3 
+    + \eta
+    + \eta_y y - \xi_x y &= 0 \\
+\eta_{yy} 
+    - 2\xi_{xy}
+    + 3\xi_y y
+    - \xi_y y &= 0\\
+\xi_{yy} &= 0
+\end{align}

@@ -1,0 +1,66 @@
+\section*{Question 2}
+Consider the ODE
+$$
+y'' + yy' + \frac{1}{9}y^3 = 0
+$$
+that admits the generators
+$$
+X_1 = \frac{\partial}{\partial x},\mspace{24mu} X_2 = 3y\frac{\partial}{\partial x} - y^3\frac{\partial}{\partial y}.
+$$
+
+To establish the structure of the Lie Algebra we calculate the bracket:
+\begin{align*}
+    \left[X_1, X_2\right] &= X_1X_2 - X_2X_1\\
+    &= X_1\left(3y\frac{\partial}{\partial x} - y^3\frac{\partial}{\partial y}\right) - X_2\left(\frac{\partial}{\partial x}\right) \\
+    &= \left(X_1(3y) - X_2(1)\right)\pderiv{x} - X_1(y^3)\pderiv{y}\\
+    &= 0
+\end{align*}
+We also have that 
+$$
+\xi_1\eta_2 - \eta_1\xi_2 = -y^3 - 0 \neq 0. 
+$$
+From this and the result from Theorem 2.3, we see that this algebra is Type 1 and the required change of basis is
+$$
+X_1(t) = 1,\; X_2(t) = 0; \mspace{10mu} X_1(u) = 0,\; X_2(u) = 1.
+$$
+
+We use the change of basis requirements to find expressions for $t$ and $u$.
+\begin{align*}
+    X_1(t) = 1 &\implies t_x = 1\\
+    X_2(t) = 2 &\implies 3yt_x - y^3t_y = 0.
+\end{align*}
+Solving for $t_y$,
+\begin{align*}
+    3y - y^3t_y &= 0 \\
+    y^3t_y &= 3y \\
+    t_y &= \frac{3}{y^2}.
+\end{align*}
+The function 
+$$
+t = x + \frac{3}{y}
+$$
+satisfies the first set of requirements on $t$.
+
+Then
+\begin{align*}
+    X_1(u) = 0 &\implies u = a(y)\\
+    X_2(u) = 1 &\implies 3yu_x - y^3u_y = 1.
+\end{align*}
+Solving for $u_y$,
+\begin{align*}
+    3yu_x - y^3u_y &= 1\\
+    u_y &= -\frac{1}{y^3}.
+\end{align*}
+The function
+$$
+u = \frac{1}{2y^2}
+$$
+satisifies the second set of requirements on $u$.
+
+We then
+\begin{align*}
+   D_x[u] &= D_x[t]Dt\\
+   D_x\left[ \frac{1}{2y^2}\right] &= D_x\left[ x + \frac{3}{y} \right]\deriv[u]{t}\\
+   \frac{y'}{y^3} &= \left[ 1 + \frac{3y'}{y^2} \right]\deriv[u]{t}
+\end{align*}
+

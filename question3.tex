@@ -1,0 +1,49 @@
+\section*{Question 3}
+Consider the ODE
+$$
+y'' = \frac{y'}{y^2} - \frac{1}{xy}
+$$
+and the transformations
+$$
+\bar{x} = \frac{x}{1-\epsilon x},\mspace{10mu} \bar{y} = \frac{y}{1 - \epsilon x}
+$$
+
+First, we find the derivatives $\ideriv[\bar{y}]{\bar{x}}$ and $\ideriv[^2\bar{y}]{\bar{x}^2}$.
+For $\bar{y}'$,
+\begin{align*}
+\deriv[\bar{y}]{\bar{x}} &= \frac{ \partial \bar{y}/\partial x + (\partial \bar{y}/\partial y)y'}{\partial \bar{x}/\partial x + (\partial \bar{x}/\partial y)y'}\\
+&= (1 - \epsilon x)y' + \epsilon y
+\end{align*}
+To find the second derivative, we can make use of the fact that 
+$$
+\deriv{\bar{x}} = (1 - \epsilon x)^2 \deriv{x.}
+$$
+We can then take the derivative
+\begin{align*}
+\deriv{\bar{x}}\left(\deriv[\bar{y}]{\bar{x}}\right) &= (1 - \epsilon x)^2\deriv{x}\left((1 - \epsilon x)y' + \epsilon y\right)\\
+\deriv[^2\bar{y}]{\bar{x}^2} &= (1 - \epsilon x)^2\left[-\epsilon y' + (1 - \epsilon x)y'' + \epsilon y' \right]\\
+&= (1 - \epsilon x)^3y''
+\end{align*}
+
+Collecting and restating,
+$$
+\bar{y}' = (1 - \epsilon x)y' + \epsilon y
+$$
+and
+$$
+\bar{y}'' = (1 - \epsilon x)^3y''
+$$
+
+Consider now the transformed ODE:
+\begin{align*}
+    \bar{y}'' &= \frac{\bar{y}'}{\bar{y}^2} - \frac{1}{\bar{x}\bar{y}}.
+\end{align*}
+We substitute in the derivatives in terms of $y''$, $y'$, $x$ and $y$ to see if we recover the original form as above.
+\begin{align*}
+    (1 - \epsilon x)^3y'' &= \frac{(1 - \epsilon x)^2}{y^2}((1 - \epsilon x)y' + \epsilon y) - \frac{(1 - \epsilon x)^2}{x y}\\
+    y'' &= \frac{y'}{y^2} + \frac{\epsilon}{y(1 - \epsilon x)} - \frac{1}{xy(1 - \epsilon x)}\\
+    y'' &= \frac{y'}{y^2} - \frac{(1 - \epsilon x)}{x y (1 - \epsilon x)} \\
+    y'' &= \frac{y'}{y^2} - \frac{1}{x y}
+\end{align*}
+
+This means that the ODE is invariant under the supplied transformations.
