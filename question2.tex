@@ -15,9 +15,9 @@ To establish the structure of the Lie Algebra we calculate the bracket:
     &= \left(X_1(3y) - X_2(1)\right)\pderiv{x} - X_1(y^3)\pderiv{y}\\
     &= 0
 \end{align*}
-We also have that 
+We also have that
 $$
-\xi_1\eta_2 - \eta_1\xi_2 = -y^3 - 0 \neq 0. 
+\xi_1\eta_2 - \eta_1\xi_2 = -y^3 - 0 \neq 0.
 $$
 From this and the result from Theorem 2.3, we see that this algebra is Type 1 and the required change of basis is
 $$
@@ -35,9 +35,9 @@ Solving for $t_y$,
     y^3t_y &= 3y \\
     t_y &= \frac{3}{y^2}.
 \end{align*}
-The function 
+The function
 $$
-t = x + \frac{3}{y}
+t = x - \frac{3}{y}
 $$
 satisfies the first set of requirements on $t$.
 
@@ -59,8 +59,9 @@ satisifies the second set of requirements on $u$.
 
 We then
 \begin{align*}
-   D_x[u] &= D_x[t]Dt\\
-   D_x\left[ \frac{1}{2y^2}\right] &= D_x\left[ x + \frac{3}{y} \right]\deriv[u]{t}\\
+   D_x &= D_x[t]D_t\\
+   D_x[u] &= D_x[t]D_t[u]
+   D_x\left[ \frac{1}{2y^2}\right] &= D_x\left[ x - \frac{3}{y} \right]\deriv[u]{t}\\
    \frac{y'}{y^3} &= \left[ 1 + \frac{3y'}{y^2} \right]\deriv[u]{t}
 \end{align*}
 
